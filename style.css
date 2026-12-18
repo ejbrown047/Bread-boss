@@ -444,3 +444,94 @@ main {
   }
 
 }
+/* BREAD BOSS - WOODEN CAFE REDESIGN */
+
+body {
+  background-color: #c99b68;
+  background-image:
+    repeating-linear-gradient(
+      4deg,
+      transparent 0px,
+      transparent 35px,
+      #a9784930 36px,
+      transparent 39px
+    ),
+    linear-gradient(90deg, #d8b58a, #c69a6c, #e1c29a);
+  color: #392719;
+}
+
+header {
+  background: #a96735;
+  color: white;
+  justify-content: center;
+  position: relative;
+}
+
+header button {
+  position: absolute;
+  right: 15px;
+}
+
+.hero {
+  text-align: center;
+  background: linear-gradient(135deg, #784625, #bd7940);
+  color: white;
+  padding: 55px 20px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+}
+
+.categories {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#menu h2 {
+  text-align: center;
+  color: #57351f;
+}
+
+.product {
+  max-width: 520px;
+  margin: 18px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fff7e9;
+  border: 2px solid #e3c69f;
+  padding: 24px;
+  box-shadow: 0 5px 15px #55351d25;
+}
+
+.food-icon {
+  width: 85px;
+  height: 85px;
+  font-size: 42px;
+  background: #f3dfbd;
+}
+
+.product-info {
+  text-align: center;
+}
+
+.product > button {
+  background: #bd7137;
+  color: white;
+  padding: 13px 28px;
+}
+
+.cart-section,
+.checkout-card {
+  background: #fff7e9;
+}
+
+@media (max-width: 500px) {
+  .categories {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+}
