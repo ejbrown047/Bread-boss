@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <div id="app">
+
+  <header>
+    <div class="logo">🍞 BREAD BOSS</div>
+    <button onclick="openCart()">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>Build it.<br>Boss it.</h1>
+    <p>Fresh food, made your way.</p>
+    <button onclick="showMenu()">ORDER NOW</button>
+  </section>
+
+  <main>
+
+    <div class="categories">
+      <button onclick="showCategory('sandwiches')">🥪 Sandwiches</button>
+      <button onclick="showCategory('drinks')">🥤 Drinks</button>
+      <button onclick="showCategory('sides')">🍟 Sides</button>
+      <button onclick="showCategory('desserts')">🍦 Desserts</button>
+      <button onclick="showCategory('treats')">🍪 Treats</button>
+    </div>
+
+    <section id="menu">
+
+      <!-- SANDWICHES -->
+
+      <h2>🥪 Sandwiches</h2>
+
+      <div class="product">
+        <div class="food-icon">🥪</div>
+        <div class="product-info">
+          <h3>Classic Boss</h3>
+          <p>Ham, cheese, lettuce & tomato</p>
+          <b>$9.90</b>
+        </div>
+        <button onclick="addItem('Classic Boss',9.90)">Add</button>
+      </div>
+
+      <div class="product">
+        <div class="food-icon">🍗</div>
+        <div class="product-info">
+          <h3>Chicken Crunch</h3>
+          <p>Chicken, cheese & fresh salad</p>
+          <b>$11.90</b>
+        </div>
+        <button onclick="addItem('Chicken Crunch',11.90)">Add</button>
+      </div>
+
+      <div class="product">
+        <div class="food-icon">🥬</div>
+        <div class="product-info">
+          <h3>Veggie Boss</h3>
+          <p>Cheese, tomato, cucumber & lettuce</p>
+          <b>$9.50</b>
+        </div>
+        <button onclick="addItem('Veggie Boss',9.50)">Add</button>
+      </div>
+
+
+      <!-- DRINKS -->
+
+      <h2>🥤 Drinks</h2>
+
+      <div class="product">
+        <div class="food-icon">🥤</div>
+        <div class="product-info">
+          <h3>Cola</h3>
+          <p>Ice-cold soft drink</p>
+          <b>$3.50</b>
+        </div>
+        <button onclick="addItem('Cola',3.50)">Add</button>
+      </div>
+
+      <div class="product">
+        <div class="food-icon">🥤</div>
+        <div class="product-info">
+          <h3>Lemonade</h3>
+          <p>Refreshing and fizzy</p>
+          <b>$3.50</b>
+        </div>
+        <button onclick="addItem('Lemonade',3.50)">Add</button>
+      </div>
+
+      <div class="product">
+        <div class="food-icon">🧃</div>
+        <div class="product-info">
+          <h3>Apple Juice</h3>
+          <p>Chilled apple juice</p>
+          <b>$3.90</b>
+        </div>
+        <button onclick="addItem('Apple Juice',3.90)">Add</button>
+      </div>
+
+      <div class="product">
+        <div class="food-icon">💧</div>
+        <div class="product-info">
+          <h3>Water</h3>
+          <p>Still spring water</p>
+          <b>$2.50</b>
+        </div>
+        <button onclick="addItem('Water',2.50)">Add</button>
+      </div>
+
+
+      <!-- SIDES -->
+
+      <h2>🍟 Sides</h2>
+
+      <div class="product">
+        <div class="food-icon">🍟</div>
+        <div class="product-info">
+          <h3>Boss Chips</h3>
+          <p>Crispy golden chips</p>
+          <b>$4.50</b>
+        </div>
+        <button onclick="addItem('Boss Chips',4.50)">Add</button>
+      </div>
+
+
+      <!-- DESSERTS -->
+
+      <h2>🍦 Desserts</h2>
+
+      <div class="product">
+        <div class="food-icon">🍦</div>
+        <div class="product-info">
+          <h3>Budgie Ice Cream</h3>
+          <p>Creamy, cold and totally boss.</p>
+          <b>$4.50</b>
+        </div>
+        <button onclick="addItem('Budgie Ice Cream',4.50)">
+          Add
+        </button>
+      </div>
+
+      <div class="product">
+        <div class="food-icon">🧊</div>
+        <div class="product-info">
+          <h3>Icy Pole</h3>
+          <p>A refreshing frozen treat.</p>
+          <b>$3.00</b>
+        </div>
+        <button onclick="addItem('Icy Pole',3.00)">
+          Add
+        </button>
+      </div>
+
+
+      <!-- TREATS -->
+
+      <h2>🍪 Treats</h2>
+
+      <div class="product">
+        <div class="food-icon">🍪</div>
+        <div class="product-info">
+          <h3>Chocolate Chip Cookie</h3>
+          <p>Freshly baked cookie</p>
+          <b>$3.00</b>
+        </div>
+        <button onclick="addItem('Chocolate Chip Cookie',3.00)">
+          Add
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- CART -->
+
+    <section id="cart" class="cart-section">
+
+      <h2>🛒 Your Order</h2>
+
+      <div id="cartItems">
+        <p>Your cart is empty.</p>
+      </div>
+
+      <div class="total">
+        <span>Total</span>
+        <span id="total">$0.00</span>
+      </div>
+
+      <button class="checkout" onclick="checkout()">
+        Continue to Checkout
+      </button>
+
+    </section>
+
+
+    <!-- CHECKOUT -->
+
+    <section id="checkout" class="checkout-page">
+
+      <button onclick="backToCart()">← Back</button>
+
+      <h1>Checkout</h1>
+
+      <div class="checkout-card">
+
+        <h2>📦 Order type</h2>
+
+        <div class="order-types">
+
+          <button
+            id="pickup"
+            class="selected"
+            onclick="setType('pickup')">
+            🏪 Pickup
+          </button>
+
+          <button
+            id="delivery"
+            onclick="setType('delivery')">
+            🚗 Delivery
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="checkout-card">
+
+        <h2>📍 Store</h2>
+
+        <select id="store">
+
+          <option>
+            Choose a Bread Boss store
+          </option>
+
+          <option>
+            Bread Boss — Woden
+          </option>
+
+          <option>
+            Bread Boss — Tuggeranong
+          </option>
+
+          <option>
+            Bread Boss — Canberra Centre
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="checkout-card">
+
+        <h2>👤 Your details</h2>
+
+        <input
+          id="name"
+          placeholder="Full name">
+
+        <input
+          id="email"
+          type="email"
+          placeholder="Email address">
+
+        <input
+          id="phone"
+          placeholder="Phone number">
+
+      </div>
+
+
+      <div class="checkout-card">
+
+        <h2>💳 Payment</h2>
+
+        <div class="payment-box">
+          🔒 Secure payment
+        </div>
+
+        <p class="small">
+          Payment processing will be connected
+          when Bread Boss launches.
+        </p>
+
+      </div>
+
+
+      <div class="checkout-card">
+
+        <div class="total">
+          <span>Total</span>
+          <span id="checkoutTotal">$0.00</span>
+        </div>
+
+        <button
+          class="place-order"
+          onclick="placeOrder()">
+          Place Order 🍞
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ORDER CONFIRMATION -->
+
+    <section id="confirmation" class="confirmation">
+
+      <div class="confirmation-card">
+
+        <div class="big-logo">
+          🍞
+        </div>
+
+        <h1>
+          Thanks for your order! 👑
+        </h1>
+
+        <p>
+          Your Bread Boss order has been
+          received.
+        </p>
+
+        <div class="order-number">
+          Order <b id="orderNumber"></b>
+        </div>
+
+        <hr>
+
+        <h2>🥪 Your order</h2>
+
+        <div id="confirmationItems"></div>
+
+        <hr>
+
+        <p>
+          <b>Store:</b><br>
+          <span id="confirmationStore"></span>
+        </p>
+
+        <p>
+          <b>Order type:</b><br>
+          <span id="confirmationType"></span>
+        </p>
+
+        <div class="total">
+          <span>Total</span>
+          <span id="confirmationTotal"></span>
+        </div>
+
+        <div class="email-note">
+          📧 Confirmation
+
+          <p>
+            Your order confirmation is ready.
+          </p>
+        </div>
+
+        <button
+          class="home-button"
+          onclick="home()">
+          Back to Bread Boss
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+    <script src="/script.js"></script>
+  </body>
+
+</html>
