@@ -1,0 +1,9 @@
+{
+  "name": "Bread Boss",
+  "short_name": "Bread Boss",
+  "start_url": "/Bread-boss/",
+  "scope": "/Bread-boss/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f5a623"
+}
